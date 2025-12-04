@@ -5,12 +5,13 @@ import Card from './Card';
 
 export default function App() {
   const [userData, setUserData] = useState([])
-  const [index,setIndex]=useState(1)
+  const [index, setIndex] = useState(1)
 
-  
+
 
   const getData = async () => {
-    const response = await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=10`)
+    const response = await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=15`)
+
     setUserData(response.data)
   }
   useEffect(function () {
@@ -23,7 +24,7 @@ export default function App() {
     printUserData = userData.map((elem, idx) => {
 
       return <div key={idx}>
-        <Card elem={elem}/>       
+        <Card elem={elem} />
       </div>
     })
   }
@@ -32,38 +33,75 @@ export default function App() {
 
   return (
     <>
-      <div className="bg-black overflow-auto h-screen p-4 text-white">
+      <div className="bg-black min-h-screen p-4 text-white flex flex-col">
 
-        
+  {/* Cards Container */}
+  <div
+    className="
+      flex flex-wrap gap-6 p-3 mt-4 
+      justify-center 
+      sm:justify-start 
+      md:gap-8 
+    "
+  >
+    {printUserData}
+  </div>
 
-        <div className='text-white h-[82%] flex flex-wrap gap-4 p-2'>
-          {printUserData}
+  {/* Pagination */}
+  <div
+    className="mt-auto w-full flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8 py-6
+      bg-zinc-950/60 
+      backdrop-blur-md 
+      rounded-xl 
+      shadow-lg
+    "
+  >
+    <button
+      onClick={() => {
+        if (index > 1) {
+          setIndex(index - 1);
+          setUserData([]);
+        }
+      }}
+      className="bg-gradient-to-r from-yellow-300 to-amber-500 text-black font-semibold 
+        px-6 py-2 
+        rounded-xl 
+        w-full sm:w-auto 
+        hover:opacity-90 
+        active:scale-95 
+        transition-all
+        shadow-md
+      "
+    >
+      Prev
+    </button>
 
-        </div>
-        <div className='flex justify-center gap-6 items-center p-4'>
-          <button 
-          onClick={()=>{
-           if(index>1){
-            setIndex(index-1)
-            setUserData([])
-             
-           }
-          }}
-          className='bg-amber-400 text-sm cursor-pointer active:scale-95 text-black rounded px-4 py-2 font-semibold'
-          >Prev
-          </button>
-          <h1>Page {index}</h1>
-          <button 
-          onClick={()=>{
-            setIndex(index+1)
-            setUserData([])
-          }}
-          className='bg-amber-400 text-sm cursor-pointer active:scale-95 text-black rounded px-4 py-2 font-semibold'
-          >Next
-          </button>
-        </div>
+    <h1 className="text-xl sm:text-2xl font-bold tracking-wide">
+      Page {index}
+    </h1>
 
-      </div>
+    <button
+      onClick={() => {
+        setIndex(index + 1);
+        setUserData([]);
+      }}
+      className="bg-gradient-to-r from-yellow-300 to-amber-500 text-black font-semibold 
+        px-6 py-2 
+        rounded-xl 
+        w-full sm:w-auto 
+        hover:opacity-90 
+        active:scale-95 
+        transition-all
+        shadow-md
+      "
+    >
+      Next
+    </button>
+  </div>
+
+</div>
+
+
 
     </>
   )
